@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة شي إن</title>
+<style>
+    body {
+        
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        direction: rtl;
+        font-weight: 600;
+    }
+    
+    .card {
+        max-width: 420px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    .brand-box {
+    background: #0b2f6b;
+    color: #d4af37;
+    text-align: center;
+    padding: 15px;
+    font-size: 34px;
+    font-weight: bold;
+    border: 3px solid #d4af37;
+    border-radius: 8px;
+    width: 320px;
+    margin: 0 auto 20px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #6b7280;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+h1 {
+    color: #0b2f6b;
+    text-align: center;
+    font-size: 48px;
+    font-weight: 800;
+}
+    
+    p {
+    color: #0b2f6b;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+    
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d6dce8;
+        border-radius: 10px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+    
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #d4af37;
+        color: #0b2f6b;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    
+    button {
+    width: 100%;
+    padding: 16px;
+    background: #d4af37;
+    color: #0b2f6b;
+    border: none;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+#result {
+    margin-top: 20px;
+    background: #eef9ef;
+    color: #0f8a2d;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    border: 2px solid #b7e4c7;
+    font-size: 32px;
+    font-weight: bold;
+}
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #d4af37;
+    font-size: 18px;
+    margin: 20px 0 30px;
+}
+
+.divider span {
+    width: 120px;
+    height: 2px;
+    background: #d6dce8;
+    display: block;
+}
+.copy-btn {
+    background: white;
+    color: #d4af37;
+    border: 2px solid #d4af37;
+    margin-top: 10px;
+}
+
+.copy-btn:hover {
+    background: #fff8e1;
+}
+
+.reset-btn {
+    background: #0b2f6b;
+    color: white;
+    margin-top: 10px;
+}
+
+.reset-btn:hover {
+    opacity: 0.9;
+}
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="brand-box">
+            SHEIN1_IQ
+        </div>
+
+        <h1>  حاسبة شي إن</h1>
+        
+        <p class="subtitle">احسب سعر السلة بالدينار العراقي بسهولة</p>
+        <div class="divider">
+            <span></span>
+            ◆
+            <span></span>
+        </div>
+        <p>سعر التجزئة (دولار)</p>
+<input type="number" id="retail">
+
+<p>  العروض (دولار)</p>
+<input type="number" id="offers">
+
+<p>سعر التصريف (دينار)</p>
+<input type="number" id="exchange" value="1320">
+
+<p>سعر التوصيل (دينار)</p>
+<input type="number" id="delivery" value="5000">
+
+<p>نسبة العروض (%)</p>
+<input type="number" id="percent" value="75">
+
+<br><br>
+<button onclick="calculate()">احسب</button>
+
+<h2 id="result">النتيجة تظهر هنا</h2>
+<button class="copy-btn" onclick="copyResult()">📋 نسخ النتيجة</button>
+<button class="reset-btn" onclick="resetForm()">🔄 إعادة الضبط</button>
+</div>
+<script>
+
+function calculate() {
+
+let retail =
+Number(document.getElementById("retail").value);
+
+let offers =
+Number(document.getElementById("offers").value);
+
+let percent =
+Number(document.getElementById("percent").value);
+
+let priceDollar =
+retail - (offers * (percent / 100));
+let exchange =
+Number(document.getElementById("exchange").value);
+let delivery =
+Number(document.getElementById("delivery").value);
+
+let answer = (priceDollar * exchange) + delivery;
+
+document.getElementById("result").innerHTML =
+answer.toLocaleString() + " دينار عراقي";
+
+}
+function copyResult() {
+
+let result =
+document.getElementById("result").innerText;
+
+navigator.clipboard.writeText(result);
+
+alert("تم نسخ النتيجة");
+}
+function resetForm() {
+
+document.getElementById("retail").value = "";
+document.getElementById("offers").value = "";
+
+document.getElementById("exchange").value = 1320;
+document.getElementById("delivery").value = 5000;
+document.getElementById("percent").value = 75;
+
+document.getElementById("result").innerHTML =
+"النتيجة تظهر هنا";
+
+}
+</script>
+
+</body>
+</html>
